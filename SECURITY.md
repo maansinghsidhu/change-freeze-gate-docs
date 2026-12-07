@@ -12,7 +12,7 @@ The app requests only the minimum Jira Cloud & Forge scopes required to function
 | :--- | :--- |
 | `storage:app` | Persists freeze windows, emergency overrides, and the append-only SHA-256 audit log inside tenant-isolated Forge Storage. |
 | `read:jira-work` | Reads issue project/labels for transition validation and checks user permissions (`mypermissions`) & project lists. |
-| `read:jira-user` | Resolves user context for permission checks and audit actor attribution. |
+| `read:jira-user` | Dynamically resolves human-readable user display names in memory via `/rest/api/3/user/bulk` for Overrides and Audit Trail views — zero emails or display names are ever persisted to Forge Storage. |
 
 No Jira write scopes (`write:jira-work`, `manage:jira-configuration`, etc.) are requested.
 
